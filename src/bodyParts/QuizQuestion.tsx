@@ -32,7 +32,9 @@ const QuizQuestion = ({questionString, possibleAnswers, imageUrl, handleOptionSe
             )}
             {possibleAnswers.length === 1 && (
                 <>
-                    <GuessTheAnswer />
+                    <GuessTheAnswer
+                        onSubmit={handleOptionSelect}
+                        selected={selected} />
                     <TimeRemaining/>
                 </>
             )}
