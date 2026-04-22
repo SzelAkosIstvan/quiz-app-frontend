@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import OpenQuestion from "./OpenQuestion";
 import ClosedQuestion from "./ClosedQuestion";
 import QuestionAddButtons from "./QuestionAddButtons";
@@ -18,6 +18,16 @@ const NewQuizContent: React.FC = () => {
         return savedQuestions ? JSON.parse(savedQuestions) : [];
     });
 
+    const bottomRef = useRef<HTMLDivElement>(null);
+    const [lastAction, setLastAction] = useState<'add' | 'delete' | null>(null);
+
+    useEffect(() => {
+        if (lastAction === 'add' && questions.length > 0) {
+            bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+            setLastAction(null);
+        }
+    }, [questions.length, lastAction]);
+
     // Save questions to local storage whenever they change
     useEffect(() => {
         localStorage.setItem('questions', JSON.stringify(questions));
@@ -25,10 +35,12 @@ const NewQuizContent: React.FC = () => {
 
     const addOpenQuestion = () => {
         setQuestions([...questions, { type: 'open', question: '', possibleAns: [], correctAnswer: '', questionImage: null }]);
+        setLastAction('add');
     };
 
     const addClosedQuestion = () => {
         setQuestions([...questions, { type: 'closed', question: '', possibleAns: ['', '', '', ''], correctAnswer: '', questionImage: null }]);
+        setLastAction('add');
     };
 
     const setNewQuestion = (index: number, newQuestion: string) => {
@@ -58,6 +70,13 @@ const NewQuizContent: React.FC = () => {
         setQuestions(updatedQuestions);
     }
 
+    const deleteQuestion = (index: number) => {
+        const updatedQuestions = [...questions];
+        updatedQuestions.splice(index, 1);
+        setQuestions(updatedQuestions);
+        setLastAction('delete');
+    }
+
     return (
         <div className="new-quiz-body">
             {questions.map((question, index) => (
@@ -70,6 +89,7 @@ const NewQuizContent: React.FC = () => {
                             setQuestion={(newQuestion) => {setNewQuestion(index, newQuestion)}}
                             setAnswer={(correctAns) => {setPossibleAns(index, 0, correctAns); setCorrectAns(index, correctAns)}}
                             setImage={(newImage) => {setQuestionImage(index, newImage)}}
+                            deleteQuestion={() => deleteQuestion(index)}
                         />
                     ) : (
                         <ClosedQuestion
@@ -81,10 +101,12 @@ const NewQuizContent: React.FC = () => {
                             setCorrectAns={(correctAns) => {setCorrectAns(index, correctAns)}}
                             correctAnsIndex={question.possibleAns.indexOf(question.correctAnswer)}
                             setImage={(newImage) => {setQuestionImage(index, newImage)}}
+                            deleteQuestion={() => deleteQuestion(index)}
                         />
                     )}
                 </div>
             ))}
+            <div ref={bottomRef} />
             <QuestionAddButtons
                 addOpenQuestion={addOpenQuestion}
                 addClosedQuestion={addClosedQuestion}

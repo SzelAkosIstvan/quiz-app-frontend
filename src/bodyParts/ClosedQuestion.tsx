@@ -1,22 +1,41 @@
 import React from "react";
 import ImageUpload from "./ImageUpload";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import {faCircleCheck, faDeleteLeft} from "@fortawesome/free-solid-svg-icons";
 
 interface CloedQuestionProps {
-    question: string;
-    possibleAns?: string[];
-    imageURL: string|null;
-    setQuestion: (question: string) => void;
-    setAnswer: (ansIndex: number, answers: string) => void;
-    setCorrectAns: (correctAns: string) => void;
-    correctAnsIndex: number;
-    setImage: (image: string | null) => void;
+    question: string,
+    possibleAns?: string[],
+    imageURL: string | null,
+    setQuestion: (question: string) => void,
+    setAnswer: (ansIndex: number, answers: string) => void,
+    setCorrectAns: (correctAns: string) => void,
+    correctAnsIndex: number,
+    setImage: (image: string | null) => void,
+    deleteQuestion: () => void
 }
 
-const ClosedQuestion: React.FC<CloedQuestionProps> = ({question, possibleAns = ['', '', '', ''], imageURL = null, setQuestion, setAnswer, setCorrectAns, correctAnsIndex, setImage}: CloedQuestionProps) => {
+const ClosedQuestion: React.FC<CloedQuestionProps> = ({
+                                                          question,
+                                                          possibleAns = ['', '', '', ''],
+                                                          imageURL = null,
+                                                          setQuestion,
+                                                          setAnswer,
+                                                          setCorrectAns,
+                                                          correctAnsIndex,
+                                                          setImage,
+                                                          deleteQuestion
+                                                      }: CloedQuestionProps) => {
+    const [isLeaving, setIsLeaving] = React.useState(false);
+    const handleExit = () => {
+        setIsLeaving(true);
+        setTimeout(() => {
+            deleteQuestion();
+        }, 400);
+    }
+
     return (
-        <div className="new-question">
+        <div className={`new-question ${isLeaving ? 'disappear-animation' : 'appear-animation'}`}>
             <div className="question-answer-container">
                 <input
                     type="text"
@@ -39,15 +58,18 @@ const ClosedQuestion: React.FC<CloedQuestionProps> = ({question, possibleAns = [
                                 type="button"
                                 className="set-as-correct"
                                 onClick={() => setCorrectAns(answer)}
-                                id={(index === correctAnsIndex)? "correct-answer" : ""}
+                                id={(index === correctAnsIndex) ? "correct-answer" : ""}
                             >
-                                <FontAwesomeIcon icon={faCircleCheck} />
+                                <FontAwesomeIcon icon={faCircleCheck}/>
                             </button>
                         </div>
                     ))}
                 </div>
             </div>
             <ImageUpload url={imageURL} setUrl={setImage}/>
+            <button type="button" className="remove-question" onClick={handleExit}>
+                <FontAwesomeIcon icon={faDeleteLeft} className="remove-button-icon"/>
+            </button>
         </div>
     );
 };
