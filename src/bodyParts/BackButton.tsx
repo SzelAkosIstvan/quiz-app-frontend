@@ -1,7 +1,6 @@
 import React from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {IconDefinition} from "@fortawesome/free-solid-svg-icons";
-import '../styleSheets/questionStyle.css';
 import {useLocation, useNavigate} from "react-router-dom";
 import {handleLogout} from "../styleSheets/userData";
 
@@ -24,9 +23,12 @@ const BackButton = ({icon, text}: BackProps) => {
     };
 
     return (
-        <button className="back-button" onClick={handleClick}>
-            <FontAwesomeIcon icon={icon} className="back-button-icon" />
-            <h1>{text}</h1>
+        <button
+            className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-paper"
+            onClick={handleClick}
+        >
+            <FontAwesomeIcon icon={icon} />
+            <span>{text}</span>
         </button>
     );
 };

@@ -80,6 +80,17 @@ export const decodeJwt = (token: string) => {
     }
 };
 
+export const getUserId = (): string => {
+    const currentToken = getCookie('token');
+    if (currentToken) {
+        const decoded = decodeJwt(currentToken);
+        if (decoded?.id) {
+            return String(decoded.id);
+        }
+    }
+    return "";
+};
+
 export const getUserName = ():string => {
     const currentToken = getCookie('token');
     if(currentToken) {
@@ -134,7 +145,7 @@ export const getQuizList = async (): Promise<QuizListData[]> => {
         }
         const id = decodeJwt(token).id;
         console.log(id);
-        const response = await fetch('http://localhost:8080/getMyQuizzes', {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/getMyQuizzes`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

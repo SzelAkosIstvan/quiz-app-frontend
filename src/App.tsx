@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {Route, Routes, Navigate, useNavigate, useLocation} from 'react-router-dom';
-import './App.css';
 import {getCookie ,decodeJwt} from "./styleSheets/userData";
 import StudentQuizComponent from "./learn/StudentQuizComponent";
 import TeacherQuizComponent from "./learn/TeacherQuizComponent";
@@ -55,7 +54,7 @@ function App() {
     }, [isAuthenticated, isTeacher, navigate, location.pathname]);
 
     return (
-    <div className="App">
+    <div className="min-h-screen bg-surface text-ink">
             <Routes>
                 <Route path="/login" element={<LoginPage setIsAuthenticated={setIsAuthenticated} setIsTeacher={setIsTeacher} />}/>
                 <Route

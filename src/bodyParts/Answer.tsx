@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from "react";
-import '../styleSheets/questionStyle.css';
 
 interface AnswerProps {
     answer: string;
@@ -27,12 +26,21 @@ const Answer: React.FC<AnswerProps> = ({answer, onClick, isSelected, isCorrect, 
         setSlcted(false);
     }, [answer]);
 
+    const tone = slcted && isCorrect === true
+        ? "border-success bg-success text-paper"
+        : slcted && isCorrect === false
+            ? "border-primary bg-primary text-paper"
+            : slcted
+                ? "border-ink bg-ink text-paper"
+                : "border-line bg-paper text-ink hover:border-info";
+
     return (
-        <button className={`answer ${slcted ? "selected" : ""} ${slcted ? (isCorrect === null ? ("") : (isCorrect ? "correct" : "incorrect")) : ""}`}
-                onClick={click}
-                disabled={clicked}
+        <button
+            className={`min-h-16 w-full rounded-xl border px-4 py-3 text-left text-base font-semibold transition disabled:cursor-not-allowed sm:min-h-20 sm:text-lg ${tone}`}
+            onClick={click}
+            disabled={clicked}
         >
-            <h2>{answer}</h2>
+            {answer}
         </button>
     );
 };

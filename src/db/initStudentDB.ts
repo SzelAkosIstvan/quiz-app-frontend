@@ -1,87 +1,59 @@
-export const initDB = (): Promise<boolean> => {
+const DB_NAME = "StudentQuizDB";
+const STORE_NAME = "responses";
 
-    let request: IDBOpenDBRequest;
-    let db: IDBDatabase;
-    let version = 1;
+// Az interface-t érdemes kint hagyni
+export interface QuizResponse {
+    quizId: string;
+    studentId: string;
+    questionId: string;
+    studentAnswer: string;
+    timestamp: number;
+}
 
-    // enum Stores {
-    //     Books = "Books",
-    //     Highlights = "Highlights",
-    //     HighlightsArea = "HighlightsArea",
-    // }
+export const initStudentDB = (): Promise<IDBDatabase> => {
+    return new Promise((resolve, reject) => {
+        // Verziót csak akkor emelj, ha tényleg változtatod a struktúrát
+        const request = indexedDB.open(DB_NAME, 1);
 
-    enum
-
-    return new Promise((resolve) => {
-        // open the connection
-        request = indexedDB.open("UsersDB");
-        request.onupgradeneeded = () => {
-            db = request.result;
-
-            // if the data object store doesn't exist, create it
-            if (
-                !db.objectStoreNames.contains(Stores.Books) ||
-                !db.objectStoreNames.contains(Stores.Highlights)
-            ) {
-                console.log("Creating Books store");
-                db.createObjectStore(Stores.Books, { keyPath: "key" });
-                const highlightsStore = db.createObjectStore(
-                    Stores.Highlights,
-                    { keyPath: "id" },
-                );
-                // Define the structure of the highlights object store based on the IHighlight interface
-                highlightsStore.createIndex("content", "content", {
-                    unique: false,
+        request.onupgradeneeded = (event) => {
+            const db = (event.target as IDBOpenDBRequest).result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                // Egyszerűsítés: Nincs auto-increment ID.
+                // A kulcs legyen a quizId, studentId és questionId kombinációja.
+                // Így egy kérdésre egy válasz marad meg, nincs duplikáció.
+                db.createObjectStore(STORE_NAME, {
+                    keyPath: ["quizId", "studentId", "questionId"]
                 });
-                highlightsStore.createIndex("quote", "quote", {
-                    unique: false,
-                });
-                highlightsStore.createIndex("cfiRange", "cfiRange", {
-                    unique: false,
-                });
-                highlightsStore.createIndex("book_id", "book_id", {
-                    unique: false,
-                });
-
-                // Create the highlightAreas object store
-                const highlightAreasStore = db.createObjectStore(
-                    Stores.HighlightsArea,
-                    { keyPath: "id", autoIncrement: true },
-                );
-
-                // Define the structure of the highlightAreas object store based on the HighlightArea interface
-                highlightAreasStore.createIndex(
-                    "highlight_Id",
-                    "highlight_Id",
-                    { unique: false },
-                ); // Foreign key to highlights table
-                highlightAreasStore.createIndex("height", "height", {
-                    unique: false,ty
-                });
-                highlightAreasStore.createIndex("left", "left", {
-                    unique: false,
-                });
-                highlightAreasStore.createIndex("pageIndex", "pageIndex", {
-                    unique: false,
-                });
-                highlightAreasStore.createIndex("top", "top", {
-                    unique: false,
-                });
-                highlightAreasStore.createIndex("width", "width", {
-                    unique: false,
-                });
+                console.log("Store created with compound key");
             }
         };
 
-        request.onsuccess = () => {
-            db = request.result;
-            version = db.version;
-            console.log("request.onsuccess - initDB", version);
-            resolve(true);
-        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+};
 
-        request.onerror = () => {
-            resolve(false);
-        };
+export const saveResponse = async (db: IDBDatabase, response: QuizResponse) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    // A put felülírja a régit, ha ugyanaz a kérdés-diák-kvíz hármas
+    tx.objectStore(STORE_NAME).put(response);
+    return new Promise<void>((res, rej) => {
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+    });
+};
+
+export const clearAllForStudent = async (db: IDBDatabase, quizId: string, studentId: string) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    const store = tx.objectStore(STORE_NAME);
+
+    // Mivel a kulcsunk ["quizId", "studentId", "questionId"],
+    // lekérhetünk egy tartományt (Range), ami csak az adott kvízre/diákra vonatkozik.
+    const range = IDBKeyRange.bound([quizId, studentId, ""], [quizId, studentId, "\uffff"]);
+    store.delete(range);
+
+    return new Promise<void>((res, rej) => {
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
     });
 };

@@ -7,6 +7,9 @@ import TimeRemaining from "../bodyParts/TimeRemaining";
 import SockJS from "sockjs-client";
 import {Client} from "@stomp/stompjs";
 import QuizTotal from "./QuizTotal";
+import {initTeacherDB, processIncomingResponse} from "../db/initTeacherDB";
+import {saveResponse} from "../db/initStudentDB";
+import {studentId} from "./LoginPage";
 
 type ControlQuizProps = {
     QuizName: string;
@@ -25,6 +28,9 @@ const ControlQuiz = ({QuizName, teacherId, quizID}: ControlQuizProps) => {
     const [imageUrl, setImageUrl] = useState("");
     const [isEnded, setIsEnded] = useState(false);
 
+    const [labels, setLabels] = useState<string[]>([]);
+    const [values, setValues] = useState<number[]>([]);
+
     const startQuiz = useCallback(() => {
         const socket = new SockJS(`${process.env.REACT_APP_API_URL}/quiz-websocket`);
         const client = new Client({
@@ -38,6 +44,13 @@ const ControlQuiz = ({QuizName, teacherId, quizID}: ControlQuizProps) => {
                     setQuizCode(message.body);
                     localStorage.setItem('quizCode', JSON.stringify(message.body));
                 });
+
+                client.subscribe(`/topic/teacher/${teacherId}/answers`, (message) => {
+                    const updatedVotes = JSON.parse(message.body);
+                    console.log("Jelenlegi allasok:" + JSON.stringify(updatedVotes));
+                    setLabels(Object.keys(updatedVotes));
+                    setValues(Object.values(updatedVotes));
+                })
 
                 client.subscribe(`/topic/quiz/${quizCode}/end`, (message) => {
                     setIsEnded(true);
@@ -72,6 +85,19 @@ const ControlQuiz = ({QuizName, teacherId, quizID}: ControlQuizProps) => {
             });
         }
     }, [quizCode]);
+
+    const dbRef = useRef<IDBDatabase | null>(null);
+    useEffect(() => {
+        const setupDB = async () => {
+            try {
+                dbRef.current = await initTeacherDB();
+            } catch (error) {
+                console.log(error);
+            }
+        };
+
+        setupDB().then(r => {});
+    }, []);
 
     useEffect(() => {
         const client = startQuiz();
@@ -118,7 +144,7 @@ const ControlQuiz = ({QuizName, teacherId, quizID}: ControlQuizProps) => {
                                     <Question question={question} visualUrl={imageUrl}/>
                                 </div>
                             ) : (
-                                <Statistics question={question}/>
+                                <Statistics question={question} answers={labels} values={values} />
                             )}
                             <TimeRemaining
                                 key={question}

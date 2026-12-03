@@ -6,11 +6,11 @@ import PlayQuizGame from "./PlayQuizGame";
 
 const StudentQuizComponent: React.FC = () => {
     const [quizCode, setQuizCode] = useState<string[]>(Array(8).fill(""));
+    const fullQuizCode = quizCode.join("");
     const { stompClient, message, question, correctAnswer, possibleAnswers, imageLinks, selected, isEnded, setSelected, start } = StartQuiz(quizCode);
 
     const submitAnswer = (answer: string) => {
         if (stompClient) {
-            const fullQuizCode = quizCode.join("");
             stompClient.publish({ destination: `/app/submit-answer`, body: JSON.stringify({ fullQuizCode, answer }) });
             setSelected(true);
         }
@@ -53,6 +53,7 @@ const StudentQuizComponent: React.FC = () => {
                 handleOptionSelect={submitAnswer}
                 selected={selected}
                 end={isEnded}
+                quizId={fullQuizCode}
             />
         ) }
         </>

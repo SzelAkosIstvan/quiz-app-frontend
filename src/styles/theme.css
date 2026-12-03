@@ -1,0 +1,23 @@
+/*
+ * Theme tokens — this is the only place to retheme the app.
+ * Edit the hex values below. Tailwind utilities (bg-primary, text-ink,
+ * bg-info, bg-surface, text-success, bg-paper, text-muted, border-line)
+ * read these variables, so screens pick up the change without new CSS files.
+ *
+ * Bosch-inspired industrial palette:
+ *   primary  Bosch red
+ *   ink      near-black text and dark surfaces
+ *   info     Bosch blue for links, secondary actions, and info
+ *   surface  light gray page background
+ *   success  spare positive accent
+ */
+:root {
+  --color-primary: #ea0016;
+  --color-ink: #1a1c1e;
+  --color-info: #007bc0;
+  --color-surface: #f4f5f6;
+  --color-success: #1f7a4d;
+  --color-paper: #ffffff;
+  --color-muted: #5c6166;
+  --color-line: #d8dcdf;
+}

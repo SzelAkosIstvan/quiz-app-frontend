@@ -4,11 +4,10 @@ import StudyOptions from "../bodyParts/StudyOptions";
 
 const StudentMain = () => {
     return (
-      <>
-          <div className="background" />
+      <div className="min-h-screen bg-surface">
           <Header />
           <StudyOptions/>
-      </>
+      </div>
     );
 }
 

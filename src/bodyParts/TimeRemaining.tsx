@@ -1,11 +1,9 @@
 import React from "react";
-import '../styleSheets/questionStyle.css';
 
 const TimeRemaining = () => {
     return (
-        <div className="max-time">
-            <div className="current-time">
-            </div>
+        <div className="fixed bottom-0 left-0 h-2 w-full bg-line" aria-hidden="true">
+            <div className="h-full animate-fill bg-info" />
         </div>
     );
 };

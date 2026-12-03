@@ -50,3 +50,75 @@
         height: 40%;
     }
 }
+
+.teacher-log-popup {
+    /* Alapállapot: kis sáv a lap alján */
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 60px; /* Csak a fejléc látszik */
+    background-color: white;
+    border: 2px solid #333;
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 1000;
+
+    /* Simítás */
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+}
+
+/* Lebegéskor egy picit megemelkedik, jelezve, hogy interaktív */
+.teacher-log-popup:hover:not(.expanded) {
+    height: 75px;
+    background-color: #f9f9f9;
+}
+
+/* Kiterjesztett állapot */
+.teacher-log-popup.expanded {
+    width: 100vw;
+    height: 100vh;
+    bottom: 0;
+    border-radius: 0;
+    cursor: default;
+    overflow-y: auto;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 60px; /* Fix magasság a fejlécnek */
+}
+
+.popup-header h1 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* A táblázat elrejtése/megjelenítése */
+.logs-data-table {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 20px 0;
+}
+
+.expanded .logs-data-table {
+    opacity: 1;
+}

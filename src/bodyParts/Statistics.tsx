@@ -1,21 +1,21 @@
 import React, {useEffect, useState} from "react";
 
-async function generateChart(question: String): Promise<string> {
+async function generateChart(question: String, answers: String[], values: number[]): Promise<string> {
     const chartConfig = {
         type: 'bar',
         data: {
             datasets: [{
-                label: "a)",
-                data: [65]
+                label: answers[0],
+                data: [values[0]]
             },{
-                label: "b)",
-                data: [12],
+                label: answers[1],
+                data: [values[1]],
             },{
-                label: "c)",
-                data: [35],
+                label: answers[2],
+                data: [values[2]],
             },{
-                label: "d)",
-                data: [60],
+                label: answers[3],
+                data: [values[3]],
             }
             ]
         },
@@ -32,15 +32,25 @@ async function generateChart(question: String): Promise<string> {
 
 type QuestionProps = {
     question: String;
+    answers: String[];
+    values: number[];
 }
 
-const Statistics = ({question}: QuestionProps) => {
+const Statistics = ({question, answers, values}: QuestionProps) => {
     const [chartImage, setChartImage] = useState<string | null>(null);
+    const [questionTypeByNumber, setQuestionTypeByNumber] = useState<number | null>(null);
 
     useEffect(() => {
-        generateChart(question).then(imageUrl => {
-            setChartImage(imageUrl);
-        });
+        if (questionTypeByNumber?.valueOf() === 4) {
+            generateChart(question, answers, values).then(imageUrl => {
+                setChartImage(imageUrl);
+            });
+        }
+    }, [question, answers, values]);
+
+    useEffect(() => {
+        setQuestionTypeByNumber(answers.length);
+        console.log(questionTypeByNumber?.valueOf())
     }, [question]);
 
     return (

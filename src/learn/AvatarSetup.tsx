@@ -4,11 +4,10 @@ import Header from "../bodyParts/Header";
 
 const AvatarSetup: React.FC = () =>{
     return (
-        <>
-            <div className="background" />
+        <div className="min-h-screen bg-surface">
             <Header />
             <AvatarCreator />
-        </>
+        </div>
     );
 }
 
