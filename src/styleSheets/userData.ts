@@ -135,7 +135,7 @@ export const getQuizList = async (): Promise<QuizListData[]> => {
         }
         const id = decodeJwt(token).id;
         console.log(id);
-        const response = await fetch('http://localhost:8080/getMyQuizzes', {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/getMyQuizzes`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
