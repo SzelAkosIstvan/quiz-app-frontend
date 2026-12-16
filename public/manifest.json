@@ -8,18 +8,19 @@
       "type": "image/x-icon"
     },
     {
-      "src": "logo.png",
+      "src": "bradloghigh.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "logo.png",
+      "src": "bradloghigh.png",
       "type": "image/png",
       "sizes": "512x512"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#714568",
+  // "theme_color": "#714568",
+  "theme_color": "#003973",
   "background_color": "#000000"
 }

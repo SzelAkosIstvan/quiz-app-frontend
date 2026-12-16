@@ -1,7 +1,7 @@
 import React from "react";
 import ImageUpload from "./ImageUpload";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faDeleteLeft} from "@fortawesome/free-solid-svg-icons";
+import {faDeleteLeft, faWandMagicSparkles, faUpRightAndDownLeftFromCenter, faDownLeftAndUpRightToCenter, faParachuteBox} from "@fortawesome/free-solid-svg-icons";
 
 interface OpenQuestionProps {
     question: string,
@@ -41,12 +41,23 @@ const OpenQuestion: React.FC<OpenQuestionProps> = ({
                     value={question}
                     placeholder="Enter your question"
                 />
-                <input
-                    type="new-question-answer"
-                    onChange={(e) => setAnswer(e.target.value)}
-                    value={possibleAns}
-                    placeholder={`Correct answer`}
-                />
+                <div className="asd">
+                    <div className="asdd">
+                        <input
+                            type="text"
+                            className="new-question-answer"
+                            onChange={(e) => setAnswer(e.target.value)}
+                            value={possibleAns}
+                            placeholder={`Correct answer`}
+                        />
+                        <button className="set-as-correct">
+                            <FontAwesomeIcon icon={faUpRightAndDownLeftFromCenter} className="remove-button-icon"/>
+                        </button>
+                    </div>
+                    <button className="use-ai-comparison">
+                        <FontAwesomeIcon icon={faWandMagicSparkles} className="remove-button-icon"/>
+                    </button>
+                </div>
             </div>
             <ImageUpload url={imageURL} setUrl={setImage}/>
             <button type="button" className="remove-question" onClick={handleExit}>

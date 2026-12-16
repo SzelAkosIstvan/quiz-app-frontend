@@ -4,13 +4,11 @@ export const initDB = (): Promise<boolean> => {
     let db: IDBDatabase;
     let version = 1;
 
-    // enum Stores {
-    //     Books = "Books",
-    //     Highlights = "Highlights",
-    //     HighlightsArea = "HighlightsArea",
-    // }
-
-    enum
+    enum Stores {
+        Books = "Books",
+        Highlights = "Highlights",
+        HighlightsArea = "HighlightsArea",
+    }
 
     return new Promise((resolve) => {
         // open the connection
@@ -56,7 +54,7 @@ export const initDB = (): Promise<boolean> => {
                     { unique: false },
                 ); // Foreign key to highlights table
                 highlightAreasStore.createIndex("height", "height", {
-                    unique: false,ty
+                    unique: false,
                 });
                 highlightAreasStore.createIndex("left", "left", {
                     unique: false,

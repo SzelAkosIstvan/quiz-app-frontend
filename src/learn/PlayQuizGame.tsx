@@ -1,40 +1,51 @@
 import React from "react";
-import QuizQuestion from "../bodyParts/QuizQuestion";
+import QuizQuestion, { QuestionType } from "../bodyParts/QuizQuestion";
 import WaitScreen from "../bodyParts/WaitScreen";
 import PersonalScore from "./PersonalScore";
+import { StudentResult } from "../styleSheets/StartQuiz";
+
 
 type playQuizProps = {
     question: any | null;
+    questionType?: QuestionType;
     answers: string[];
     correctAnswer: string | null;
     imageUrl: string | null;
     handleOptionSelect: (option: string) => void;
     selected?: boolean;
     end: boolean;
-}
+    studentResult?: StudentResult | null;
+};
 
-const PlayQuizGame = ({question, answers, correctAnswer, imageUrl, handleOptionSelect, selected, end}: playQuizProps) => {
+const PlayQuizGame = ({
+    question,
+    questionType,
+    answers,
+    correctAnswer,
+    imageUrl,
+    handleOptionSelect,
+    selected,
+    end,
+    studentResult,
+}: playQuizProps) => {
+    if (end) {
+        return <PersonalScore studentResult={studentResult} />;
+    }
+
+    if (!question) {
+        return <WaitScreen message="Wait for others to join" />;
+    }
+
     return (
-        <>
-            { !question ? (
-                <>
-                    { !end ? (
-                        <WaitScreen message="Wait for others to join"/>
-                    ) : (
-                        <PersonalScore/>
-                    )}
-                </>
-            ) : (
-                <QuizQuestion
-                    questionString={question}
-                    possibleAnswers={answers}
-                    imageUrl={imageUrl}
-                    handleOptionSelect={handleOptionSelect}
-                    selected={selected}
-                    correctAnswer={correctAnswer === null ? null : correctAnswer}
-                />
-            )}
-        </>
+        <QuizQuestion
+            questionString={question}
+            questionType={questionType}
+            possibleAnswers={answers}
+            imageUrl={imageUrl}
+            handleOptionSelect={handleOptionSelect}
+            selected={selected}
+            correctAnswer={correctAnswer === null ? null : correctAnswer}
+        />
     );
 };
 

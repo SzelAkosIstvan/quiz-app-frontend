@@ -31,7 +31,7 @@ export const searchStyle = (styleInitial: string): string => {
 export const handleLogin = async (id: string) => {
     try {
         console.log(`na: ${process.env.REACT_APP_API_URL}`)
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/tempLoginSolution`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -50,6 +50,7 @@ export const handleLogin = async (id: string) => {
             //console.log("A bejenelentkezett felhasznalo: "+name+" egy tanar? :"+(isTeacher ? "yes" : "no"));
 
             currentUser = {username, isTeacher, token, image};
+            sessionStorage.setItem("studentId", username);
             return currentUser;
         } else {
             throw new Error('Hibás ID!');

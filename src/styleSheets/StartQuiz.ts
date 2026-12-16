@@ -2,6 +2,21 @@ import SockJS from "sockjs-client";
 import { Client } from "@stomp/stompjs";
 import { useState } from "react";
 
+export type StudentResult = {
+    studentId: string;
+    score: number;
+    rank: number;
+};
+
+const getOrCreateStudentId = (): string => {
+    let id = sessionStorage.getItem("studentId");
+    if (!id) {
+        id = `student_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+        sessionStorage.setItem("studentId", id);
+    }
+    return id;
+};
+
 const StartQuiz = (quizCode: string[]) => {
     const [stompClient, setStompClient] = useState<Client | null>(null);
     const [message, setMessage] = useState<string>('');
@@ -12,6 +27,11 @@ const StartQuiz = (quizCode: string[]) => {
     const [selected, setSelected] = useState<boolean>(false);
     const [correctAnswer, setCorrectAnswer] = useState<string | null>(null);
     const [isEnded, setIsEnded] = useState<boolean>(false);
+    const [studentId] = useState<string>(() => getOrCreateStudentId());
+    const [studentResult, setStudentResult] = useState<StudentResult | null>(null);
+    const [questionType, setQuestionType] = useState<
+        "open" | "closed" | "ordered" | "matching" | "filltheblanks" | "truefalse" | undefined
+    >(undefined);
 
     const start = () => {
         const socket = new SockJS(`${process.env.REACT_APP_API_URL}/quiz-websocket`);
@@ -20,39 +40,40 @@ const StartQuiz = (quizCode: string[]) => {
             onConnect: () => {
                 setStompClient(client);
 
-                // Csatlakozás a kvízhez
                 client.subscribe(`/topic/quiz/${fullQuizCode}/question`, (message) => {
-                    // setQuestion(message.body);
                     const questionData = JSON.parse(message.body);
                     setQuestion(questionData.questionText);
                     setPossibleAnswers(questionData.possibleAnswers);
                     setImageLinks(questionData.imageLink);
-                    //reset selection
+                    setQuestionType(questionData.questionType);
                     setSelected(false);
-                    console.log("jeloles reset");
                     setCorrectAnswer(null);
                 });
 
                 client.subscribe(`/topic/quiz/${fullQuizCode}/answers`, (message) => {
-                    console.log("helyes valasz", message.body);
                     setCorrectAnswer(message.body);
-                })
+                });
 
                 client.subscribe(`/topic/quiz/${fullQuizCode}/end`, (message) => {
-                    setQuestion(null);
+                    try {
+                        const parsed = message.body ? JSON.parse(message.body) : [];
+                        const results: StudentResult[] = Array.isArray(parsed) ? parsed : [];
+                        const mine = results.find((r) => r.studentId === studentId) ?? null;
+                        setStudentResult(mine);
+                    } catch {
+                        setStudentResult(null);
+                    }
                     setIsEnded(true);
-                })
+                });
 
-                // Hibák kezelése
                 client.subscribe(`/topic/quiz/${fullQuizCode}/error`, (message) => {
                     setMessage(message.body);
                 });
 
                 client.subscribe(`/topic/quiz/${fullQuizCode}`, (message) => {
                     setMessage(message.body);
-                })
+                });
 
-                // Küldjük a csatlakozási kérést
                 client.publish({ destination: `/app/join-quiz`, body: fullQuizCode });
             },
         });
@@ -61,7 +82,21 @@ const StartQuiz = (quizCode: string[]) => {
         return client;
     };
 
-    return { stompClient, message, question, correctAnswer, possibleAnswers, imageLinks, selected, isEnded, setSelected, start };
+    return {
+        stompClient,
+        message,
+        question,
+        questionType,
+        correctAnswer,
+        possibleAnswers,
+        imageLinks,
+        selected,
+        isEnded,
+        studentId,
+        studentResult,
+        setSelected,
+        start,
+    };
 };
 
 export default StartQuiz;

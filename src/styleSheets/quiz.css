@@ -6,7 +6,7 @@
 }
 
 .menu .logo {
-    content: url("../../public/logo.png");
+    content: url("../../public/bradlogb.png");
     padding-left: 4%;
 }
 
@@ -40,13 +40,145 @@
     height: calc(100vh - 180px);
 }
 
+.column-wrapper {
+    width: 42%;
+    height: 65%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.column-wrapper .menu-item {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    transition: height 0.4s ease-out, background-color 0.4s ease-out;
+}
+
+.column-wrapper .menu-item.has-quiz-code {
+    height: 77%;
+}
+
+.quiz-code-banner {
+    width: 100%;
+    flex: 1;
+    background-color: #1f2229;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    animation: slide-under 0.4s ease-out forwards;
+}
+
+@keyframes slide-under {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quiz-code-banner.disappear {
+    animation: slide-back-up 0.4s ease-in forwards;
+}
+
+@keyframes slide-back-up {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
 
 @media (max-width: 768px) {
     .teacher-menu {
         flex-direction: column;
     }
-    .menu-item {
+    .menu-item,
+    .column-wrapper {
         width: 80%;
         height: 40%;
+    }
+    .column-wrapper .menu-item.has-quiz-code {
+        height: 75%; /* 40% * 0.75 = 30% */
+    }
+}
+
+
+
+/* A külső keret csúszik ki fentről lefelé, mint az előző lépésben */
+.quiz-code-banner-wrapper {
+    width: 100%;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    animation: slide-under 0.4s ease-out forwards;
+    transition: background-color 0.15s ease;
+}
+
+/* A háttérben előbukkanó szöveg, ha elhúzod a kártyát */
+.swipe-delete-hint {
+    position: absolute;
+    left: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* A ténylegesen húzható előtér-kártya */
+.quiz-code-draggable {
+    width: 100%;
+    height: 100%;
+    background-color: #1f2229;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    cursor: grab;
+    user-select: none;     /* Ne jelölje ki a szöveget húzás közben */
+    touch-action: pan-y;   /* Mobilon engedi a függőleges görgetést, de a vízszintest átadja a JS-nek */
+    position: relative;
+    z-index: 2;
+}
+
+.quiz-code-draggable:active {
+    cursor: grabbing;
+}
+
+.swipe-arrows {
+    opacity: 0.6;
+    font-size: 1.1rem;
+}
+
+/* Megjelenés után (0.5s késleltetéssel) 3-szor megmozdul jobbra, hogy mutassa, húzható */
+.quiz-code-draggable.hint-nudge {
+    animation: nudge-right 0.7s ease-in-out 0.5s 3;
+}
+
+@keyframes nudge-right {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(24px);
+        background-color: #5c2428; /* Enyhe pirosas felvillanás a jelzésnél is */
     }
 }

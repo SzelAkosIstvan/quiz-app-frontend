@@ -14,7 +14,7 @@ const QuestionHeader: React.FC<QuestionHeaderInterface> = ({sendRequest, subject
     return (
         <div className="question-header">
             <div className="title-container">
-                <img src='../../public/logo.png' alt="VDU logo" />
+                <img src='../../public/bradlogb.png' alt="VDU logo" />
                 <div className="generative-info" style={{display: 'flex', alignItems: 'center'}}>
                     <div style={{display: "flex", alignItems: 'center', height: '3vh'}}>
                         <p>Subject: </p>

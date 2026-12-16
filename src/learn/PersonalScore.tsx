@@ -1,12 +1,17 @@
 import React from "react";
 import HeaderW from "../bodyParts/HeaderW";
 import DisplayScore from "../bodyParts/DisplayScore";
+import { StudentResult } from "../styleSheets/StartQuiz";
 
-const PersonalScore = () => {
+type PersonalScoreProps = {
+    studentResult?: StudentResult | null;
+};
+
+const PersonalScore = ({ studentResult }: PersonalScoreProps) => {
     return (
         <>
-            <HeaderW/>
-            <DisplayScore/>
+            <HeaderW />
+            <DisplayScore studentResult={studentResult} />
         </>
     );
 };

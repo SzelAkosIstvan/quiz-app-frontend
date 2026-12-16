@@ -5,6 +5,7 @@
     justify-content: center; /*ez kell??*/
     align-items: center;
     flex-direction: column;
+    color: #003973;
 }
 
 .question h1 {
@@ -50,6 +51,7 @@
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    color: #003973;
 }
 
 .answer:disabled {
@@ -85,20 +87,17 @@
 }
 
 .title-container img {
-    content: url("../../public/logo.png");
+    content: url("../../public/bradlogb.png");
     height: 80%;
     margin-left: 10px;
     margin-right: 5%;
 }
 
-.title-container p, input, button {
-
-}
-
 .avatar-tools {
     width: 100%;
     height: 81.73vh;
-    background-color: #714568;
+    /* background-color: #714568; */
+    background-color: #003973;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
@@ -116,13 +115,16 @@
 }
 .avatar-wrapper h3 {
     width: 90%;
+    color: #003973;
 }
 
 .avatar-wrapper img{
     width: 13vh;
     margin-top: -7.5vh;
-    border: 10px solid #602454;
-    background-color: #602454;
+    /* border: 10px solid #602454;
+    background-color: #602454; */
+    border: 10px solid #00264c;
+    background-color: #00264c;
     border-radius: 10px;
 }
 
@@ -162,6 +164,7 @@
     border: none;
     font-size: 130%;
     font-weight: bold;
+    color: #003973;
 }
 
 .header {
@@ -169,7 +172,8 @@
     height: 20vh;
     display: flex;
     align-items: center;
-    background-color: #714568;
+    /* background-color: #714568; */
+    background-color: #003973;
 }
 
 @media (max-width: 768px) {
@@ -198,12 +202,12 @@
     max-height: 60%;
     max-width: 30%;
     object-fit: contain;
-    content: url("../../public/img.png");
+    content: url("../../public/bradloghigh.png");
     margin-left: 5%;
 }
 
 #white img {
-    content: url("../../public/logo.png");
+    content: url("../../public/bradlogb.png");
 }
 
 .title-input {
@@ -222,7 +226,8 @@
 .new-quiz-body {
     width: 100%;
     height: 67vh;
-    background-color: #714568;
+    /* background-color: #714568; */
+    background-color: #003973;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -233,13 +238,15 @@
 
 .new-question {
     border-radius: 20px;
-    margin: 10vh auto 0px;
+    margin: 5vh auto 0px;
     padding: 20px;
     background-color: #f9f9f9;
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 20px;
-    width: 90vh;
+    width: 65%;
+    min-height: 115px;
+    box-sizing: border-box;
     position: relative;
 }
 
@@ -275,13 +282,16 @@
 
 .question-answer-container {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 10px;
 }
 
 .new-question-title {
-    width: 90%;
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px;
     font-size: 16px;
     border: 1px solid #ccc;
@@ -301,8 +311,9 @@
     cursor: text;
 }
 
-input[type="new-question-answer"] {
-    width: 20%;
+.new-question-answer {
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px;
     font-size: 16px;
     border: 1px solid #ccc;
@@ -311,11 +322,11 @@ input[type="new-question-answer"] {
     cursor: pointer;
 }
 
-input[type="new-question-answer"]:hover {
+.new-question-answer:hover {
     border-color: #007bff;
 }
 
-input[type="new-question-answer"]:focus {
+.new-question-answer:focus {
     border-color: #007bff;
     outline: none;
     box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
@@ -324,7 +335,7 @@ input[type="new-question-answer"]:focus {
 
 .image-upload {
     width: 30%;
-    height: 100px;
+    height: auto;
     border: 2px dashed #ccc;
     border-radius: 8px;
     display: flex;
@@ -347,20 +358,102 @@ input[type="new-question-answer"]:focus {
     bottom: 0;
     width: 100%;
     height: 15vh;
-    background-color: #714568;
+    /* background-color: #714568; */
+    background-color: #003973;
     display: flex;
     justify-content: space-around;
     align-items: center;
+    z-index: 20;
 }
 
 .add-new-question {
     width: 27%;
     height: 40%;
-    border-radius: 10px;
-    border: none;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
     font-size: 130%;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #003973;
     cursor: pointer;
-    background-color: #f9f9f9;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 62%, #dbeafe 100%);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(0, 57, 115, 0.14),
+        0 8px 20px rgba(0, 15, 38, 0.35),
+        0 0 0 1px rgba(56, 189, 248, 0.25);
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Diagonal glass reflection sweep */
+.add-new-question::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.75) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+/* Icy sky-blue accent line along the bottom edge */
+.add-new-question::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 18%;
+    right: 18%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #0284c7, #38bdf8);
+    opacity: 0.75;
+    transition: left 0.25s ease, right 0.25s ease, opacity 0.25s ease;
+}
+
+.add-new-question:hover {
+    transform: translateY(-3px);
+    border-color: #7dd3fc;
+    background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 70%, #bae6fd 100%);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(2, 132, 199, 0.16),
+        0 12px 26px rgba(0, 15, 38, 0.42),
+        0 0 16px rgba(56, 189, 248, 0.45);
+}
+
+.add-new-question:hover::before {
+    left: 140%;
+}
+
+.add-new-question:hover::after {
+    left: 8%;
+    right: 8%;
+    opacity: 1;
+}
+
+.add-new-question:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 57, 115, 0.2),
+        0 4px 10px rgba(0, 15, 38, 0.3);
 }
 
 .study-opt {
@@ -369,18 +462,73 @@ input[type="new-question-answer"]:focus {
     display: flex;
     padding-top: 15vh;
     justify-content: center;
-    background-color: #714568;
+    /* background-color: #714568; */
+    background-color: #003973;
 }
 
 .bubble {
     width: 25vh;
     height: 25vh;
-    border-radius: 100%;
+    border-radius: 50%;
     text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    position: relative;
+    /* 3D spherical shading blended over your inline backgroundColor */
+    background-image:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 22%, transparent 48%),
+        radial-gradient(circle at 72% 78%, rgba(255, 255, 255, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 58%, rgba(15, 23, 42, 0.22) 100%);
+    box-shadow:
+        inset 0 4px 12px rgba(255, 255, 255, 0.8),
+        inset 0 -10px 20px rgba(15, 23, 42, 0.22),
+        0 12px 24px rgba(15, 23, 42, 0.28);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.bubble:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow:
+        inset 0 6px 16px rgba(255, 255, 255, 0.9),
+        inset 0 -10px 22px rgba(15, 23, 42, 0.24),
+        0 18px 32px rgba(15, 23, 42, 0.34);
+}
+
+/* Crisp glass/soap highlight dot on upper-left curve */
+.bubble-gloss {
+    position: absolute;
+    top: 14%;
+    left: 18%;
+    width: 22%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 75%);
+    transform: rotate(-32deg);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Snow cap positioned across the top rim of the sphere */
+.bubble-snow {
+    position: absolute;
+    top: -4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    height: auto;
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.22));
+}
+
+.bubble h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0 12%;
+    text-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
 }
 
 .bubble:nth-child(1) {
@@ -388,9 +536,6 @@ input[type="new-question-answer"]:focus {
     height: 40vh;
     position: absolute;
     z-index: 1;
-    box-shadow:
-            inset 5px 5px 15px rgba(255, 255, 255, 0.7),
-            0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 .bubble:nth-child(2) {
@@ -399,24 +544,29 @@ input[type="new-question-answer"]:focus {
     margin-top: 25vh;
     z-index: 2;
     color: white;
-    box-shadow:
-            inset 2px 3px 10px rgba(255, 255, 255, 0.7),
-            0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 .bubble:nth-child(3) {
     width: 15vh;
     height: 15vh;
     position: absolute;
-    z-index: 2;
-    overflow: hidden;
-    border: 15px solid #714568;
+    /* border: 15px solid #714568; */
+    border: #003973;
     margin-top: -10vh;
+    z-index: 2;
+}
+
+/* Offset snow slightly upward on bubble #3 so it rests cleanly on top of the 15px border */
+.bubble:nth-child(3) .bubble-snow {
+    top: -16px;
+    width: 92%;
 }
 
 .bubble img {
     width: 100%;
     height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .answer.correct {
@@ -433,6 +583,7 @@ input[type="new-question-answer"]:focus {
     padding: 20px;
     border-radius: 10px;
     font: bold 2.5vh "Lucida Grande", Helvetica, Arial, sans-serif;
+    color: #003973;
 }
 
 .quiz-code {
@@ -463,6 +614,7 @@ input[type="new-question-answer"]:focus {
     font-size: 15vh;
     font-weight: bold;
     text-align: center;
+    color: #003973;
 }
 
 .show-title {
@@ -474,6 +626,7 @@ input[type="new-question-answer"]:focus {
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #003973;
 }
 
 .show-code {
@@ -484,17 +637,20 @@ input[type="new-question-answer"]:focus {
     align-items: center;
     font-size: 10vh;
     font-weight: bold;
+    color: #003973;
 }
 
 .code {
     width: 8%;
     height: 50%;
-    background-color: #D9D9D9;
+    /* background-color: #D9D9D9; */
+    background-color: #003973;
     border-radius: 10px;
     margin: auto 1%;
     display: flex;
     justify-content: center;
     align-items: center;
+    color: #fff;
 }
 
 .other-info {
@@ -504,6 +660,7 @@ input[type="new-question-answer"]:focus {
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-start;
+    color: #003973;
 }
 
 .other-info h5{
@@ -541,7 +698,8 @@ input[type="new-question-answer"]:focus {
     align-items: center;
     flex-direction: column;
     color: white;
-    background-color: #714568;
+    /* background-color: #714568; */
+    background-color: #003973;
 }
 
 .join-code h1 {
@@ -609,13 +767,15 @@ input[type="new-question-answer"]:focus {
 }
 
 .asd {
-    width: 95%;
+    width: 100%;
     display: flex;
     justify-content: space-between;
+    gap: 10px;
 }
 .asdd {
     position: relative;
     display: flex;
+    flex: 1;
 }
 .asdd input:first-of-type {
     width: 100%;
@@ -640,7 +800,8 @@ input[type="new-question-answer"]:focus {
 .upload-button-icon {
     width: 10vh;
     height: 5vh;
-    color: #714568;
+    /* color: #714568; */
+    color: #003973;
 }
 
 .cQiz .question{
@@ -649,7 +810,7 @@ input[type="new-question-answer"]:focus {
 
 
 .new-question:nth-child(n) {
-    margin-bottom: 10vh;
+    margin-bottom: 2vh;
 }
 
 @media (max-width: 1030px) {
@@ -660,7 +821,7 @@ input[type="new-question-answer"]:focus {
         width: 15%;
     }
     .new-question {
-        width: 35vh;
+        width: 65%;
         margin: 5vh auto 0 auto;
     }
     .new-question:nth-child(n) {
@@ -720,7 +881,266 @@ input[type="new-question-answer"]:focus {
     width: 20vh;
     height: 20vh;
     position: relative;
+    overflow: visible;
+}
+
+/* Hide snow-globe-only parts on regular bubbles */
+.snow-globe-interior,
+.snow-globe-base {
+    display: none;
+}
+
+/* --- Snow Globe Styling for 2nd Bubble --- */
+.bubble:nth-child(2),
+.bubble.snow-globe {
+    position: absolute;
+    margin-left: -30vh;
+    margin-top: 25vh;
+    z-index: 2;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    background-image:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 20%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 58%, rgba(255, 255, 255, 0.42) 92%, rgba(255, 255, 255, 0.78) 100%);
+    box-shadow:
+        inset 0 6px 18px rgba(255, 255, 255, 0.85),
+        inset 0 -10px 18px rgba(15, 23, 42, 0.25),
+        0 14px 28px rgba(15, 23, 42, 0.35);
+}
+
+/* Keep text slightly above the bottom snow bank */
+.bubble:nth-child(2) h1,
+.bubble.snow-globe h1 {
+    padding-bottom: 14%;
+    z-index: 3;
+}
+
+/* Clipped circular glass interior */
+.bubble:nth-child(2) .snow-globe-interior,
+.bubble.snow-globe .snow-globe-interior {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
     overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Curved glass edge sheen inside the dome */
+.bubble:nth-child(2) .snow-globe-interior::after,
+.bubble.snow-globe .snow-globe-interior::after {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    border-right: 3px solid rgba(255, 255, 255, 0.45);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+    transform: rotate(-18deg);
+}
+
+/* Snow drift settled at the bottom of the globe */
+.snow-globe-ground {
+    position: absolute;
+    bottom: -6%;
+    left: -10%;
+    width: 120%;
+    height: 28%;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 70%, #cbd5e1 100%);
+    border-radius: 50% 50% 0 0 / 65% 65% 0 0;
+    box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.95);
+    z-index: 2;
+}
+
+/* Falling snowflakes inside the dome */
+.globe-snowflake {
+    position: absolute;
+    top: -10%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    animation: globeSnowFall 4.5s linear infinite;
+}
+
+.globe-snowflake:nth-child(1)  { left: 16%; width: 4px; height: 4px; animation-duration: 4.2s; animation-delay: 0.0s; }
+.globe-snowflake:nth-child(2)  { left: 26%; width: 6px; height: 6px; animation-duration: 5.1s; animation-delay: 1.1s; }
+.globe-snowflake:nth-child(3)  { left: 35%; width: 3px; height: 3px; animation-duration: 3.8s; animation-delay: 2.3s; }
+.globe-snowflake:nth-child(4)  { left: 44%; width: 5px; height: 5px; animation-duration: 4.8s; animation-delay: 0.6s; }
+.globe-snowflake:nth-child(5)  { left: 53%; width: 4px; height: 4px; animation-duration: 3.9s; animation-delay: 1.8s; }
+.globe-snowflake:nth-child(6)  { left: 62%; width: 6px; height: 6px; animation-duration: 5.4s; animation-delay: 2.9s; }
+.globe-snowflake:nth-child(7)  { left: 71%; width: 3px; height: 3px; animation-duration: 4.1s; animation-delay: 0.4s; }
+.globe-snowflake:nth-child(8)  { left: 80%; width: 5px; height: 5px; animation-duration: 4.7s; animation-delay: 1.5s; }
+.globe-snowflake:nth-child(9)  { left: 21%; width: 3px; height: 3px; animation-duration: 3.6s; animation-delay: 3.1s; }
+.globe-snowflake:nth-child(10) { left: 39%; width: 5px; height: 5px; animation-duration: 5.0s; animation-delay: 2.0s; }
+.globe-snowflake:nth-child(11) { left: 58%; width: 3px; height: 3px; animation-duration: 4.3s; animation-delay: 0.9s; }
+.globe-snowflake:nth-child(12) { left: 76%; width: 4px; height: 4px; animation-duration: 3.7s; animation-delay: 2.6s; }
+.globe-snowflake:nth-child(13) { left: 48%; width: 4px; height: 4px; animation-duration: 4.4s; animation-delay: 3.4s; }
+.globe-snowflake:nth-child(14) { left: 67%; width: 5px; height: 5px; animation-duration: 5.2s; animation-delay: 1.3s; }
+
+@keyframes globeSnowFall {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.95;
+    }
+    50% {
+        transform: translateY(11vh) translateX(5px);
+    }
+    85% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(22vh) translateX(-4px);
+        opacity: 0;
+    }
+}
+
+/* Gentle snow-globe shake & faster swirl on hover */
+.bubble:nth-child(2):hover,
+.bubble.snow-globe:hover {
+    animation: globeShake 0.65s ease-in-out;
+}
+
+.bubble:nth-child(2):hover .globe-snowflake,
+.bubble.snow-globe:hover .globe-snowflake {
+    animation-duration: 2.2s;
+}
+
+@keyframes globeShake {
+    0%, 100% { transform: translateY(-5px) rotate(0deg) scale(1.03); }
+    20%      { transform: translateY(-5px) rotate(-5deg) scale(1.03); }
+    40%      { transform: translateY(-5px) rotate(5deg) scale(1.03); }
+    60%      { transform: translateY(-5px) rotate(-3deg) scale(1.03); }
+    80%      { transform: translateY(-5px) rotate(3deg) scale(1.03); }
+}
+
+/* Pedestal Stand under the Snow Globe */
+.bubble:nth-child(2) .snow-globe-base,
+.bubble.snow-globe .snow-globe-base {
+    display: block;
+    position: absolute;
+    bottom: -12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64%;
+    height: 18%;
+    background: linear-gradient(90deg, #451a03 0%, #78350f 28%, #92400e 50%, #78350f 72%, #451a03 100%);
+    border-radius: 8px 8px 16px 16px;
+    box-shadow:
+        inset 0 2px 3px rgba(254, 243, 199, 0.35),
+        0 8px 16px rgba(15, 23, 42, 0.45);
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Gold trim ring at the top of the wooden base */
+.bubble:nth-child(2) .snow-globe-base::before,
+.bubble.snow-globe .snow-globe-base::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 4%;
+    width: 92%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b45309 0%, #fcd34d 45%, #f59e0b 65%, #92400e 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.snowball-texture {
+    display: none;
+}
+
+/* --- Snowball Styling for the 1st (White) Bubble --- */
+.study-opt .bubble:nth-child(1),
+.bubble.snowball {
+    width: 40vh;
+    height: 40vh;
+    position: absolute;
+    z-index: 1;
+    color: #1e293b;
+    /* Subtle hand-packed imperfect sphere silhouette */
+    border-radius: 51% 49% 48% 52% / 50% 52% 48% 50%;
+    background-color: #f8fafc !important;
+    /* Matte sunlit snow highlight + cool blue-slate winter shadow */
+    background-image:
+        radial-gradient(circle at 32% 28%, #ffffff 0%, #f8fafc 38%, #e2e8f0 74%, #cbd5e1 100%);
+    box-shadow:
+        inset 10px 12px 24px #ffffff,
+        inset -16px -20px 34px rgba(100, 116, 139, 0.35),
+        inset 0 0 12px rgba(255, 255, 255, 0.9),
+        0 18px 34px rgba(15, 23, 42, 0.35);
+}
+
+/* Hide glass gloss and extra snow cap since the entire sphere is packed snow */
+.study-opt .bubble:nth-child(1) .bubble-gloss,
+.study-opt .bubble:nth-child(1) .bubble-snow,
+.bubble.snowball .bubble-gloss,
+.bubble.snowball .bubble-snow {
+    display: none;
+}
+
+/* Crisp dark text pressed into the snow */
+.study-opt .bubble:nth-child(1) h1,
+.bubble.snowball h1 {
+    color: #003973;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Packed snow dimples & subtle grainy surface */
+.study-opt .bubble:nth-child(1) .snowball-texture,
+.bubble.snowball .snowball-texture {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+        radial-gradient(circle at 24% 38%, rgba(148, 163, 184, 0.16) 0%, transparent 11%),
+        radial-gradient(circle at 66% 26%, rgba(255, 255, 255, 0.85) 0%, transparent 13%),
+        radial-gradient(circle at 72% 62%, rgba(148, 163, 184, 0.2) 0%, transparent 14%),
+        radial-gradient(circle at 38% 74%, rgba(148, 163, 184, 0.18) 0%, transparent 12%),
+        radial-gradient(circle at 54% 48%, rgba(255, 255, 255, 0.7) 0%, transparent 15%),
+        radial-gradient(circle at 22% 60%, rgba(255, 255, 255, 0.8) 0%, transparent 9%);
+}
+
+/* Twinkling ice-crystal glints across the packed snow */
+.snow-sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.95), 0 0 10px rgba(186, 230, 253, 0.8);
+    animation: snowGlint 3.2s ease-in-out infinite;
+}
+
+.snow-sparkle:nth-child(1)  { top: 20%; left: 30%; animation-delay: 0.0s; }
+.snow-sparkle:nth-child(2)  { top: 32%; left: 68%; animation-delay: 0.7s; }
+.snow-sparkle:nth-child(3)  { top: 46%; left: 22%; animation-delay: 1.4s; }
+.snow-sparkle:nth-child(4)  { top: 62%; left: 74%; animation-delay: 2.1s; }
+.snow-sparkle:nth-child(5)  { top: 72%; left: 42%; animation-delay: 0.4s; }
+.snow-sparkle:nth-child(6)  { top: 26%; left: 50%; animation-delay: 1.8s; }
+.snow-sparkle:nth-child(7)  { top: 54%; left: 58%; animation-delay: 2.6s; }
+.snow-sparkle:nth-child(8)  { top: 38%; left: 40%; animation-delay: 1.1s; }
+.snow-sparkle:nth-child(9)  { top: 66%; left: 28%; animation-delay: 2.9s; }
+.snow-sparkle:nth-child(10) { top: 48%; left: 78%; animation-delay: 0.9s; }
+
+@keyframes snowGlint {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.6);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
 }
 
 .student-score .bubble img {
@@ -762,7 +1182,8 @@ input[type="new-question-answer"]:focus {
 }
 
 .study-opt .back-button {
-    color: #714568;
+    /* color: #714568; */
+    color: #003973;
 }
 
 .back-button-icon {
@@ -814,4 +1235,929 @@ input[type="new-question-answer"]:focus {
 
 .remove-question:hover .remove-button-icon {
     transform: rotate(-5deg);
+}
+
+.use-ai-comparison {
+    padding: 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    /* color: #714568; */
+    color: #003973;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.use-ai-comparison:hover {
+    border-color: #007bff;
+    background-color: #f0f8ff;
+}
+
+.order-hint {
+    font-size: 13px;
+    color: #555;
+    text-align: left;
+    padding-left: 2px;
+}
+
+.order-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.order-item.is-dragging {
+    opacity: 0.5;
+}
+
+.order-item.drag-over {
+    border-color: #003973;
+    box-shadow: 0 0 0 2px rgba(0, 57, 115, 0.2);
+}
+
+.order-drag-handle {
+    color: #94a3b8;
+    cursor: grab;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+}
+
+.order-drag-handle:active {
+    cursor: grabbing;
+}
+
+.order-rank-badge {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: #003973;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.order-input {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8px 6px !important;
+}
+
+.order-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.order-move-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.order-move-btn:hover:not(:disabled) {
+    background-color: #003973;
+    color: #ffffff;
+    border-color: #003973;
+}
+
+.order-move-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.order-remove-step:hover:not(:disabled) {
+    background-color: #dc2626;
+    border-color: #dc2626;
+}
+
+.add-order-step {
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px dashed #94a3b8;
+    background-color: #ffffff;
+    color: #003973;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-order-step:hover {
+    border-color: #003973;
+    background-color: #f0f8ff;
+}
+
+.quiz-buttons {
+    z-index: 20;
+}
+
+.question-bubble-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3D Glossy Winter Bubble Trigger */
+.question-type-bubble {
+    width: 8.5vh;
+    height: 8.5vh;
+    min-width: 54px;
+    min-height: 54px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    background-color: #38bdf8;
+    background-image:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 26%, transparent 52%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 55%, rgba(15, 23, 42, 0.28) 100%);
+    box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 12px rgba(15, 23, 42, 0.28),
+        0 8px 20px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.question-bubble-menu:hover .question-type-bubble,
+.question-bubble-menu.is-open .question-type-bubble {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow:
+        inset 0 4px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 14px rgba(15, 23, 42, 0.25),
+        0 12px 26px rgba(56, 189, 248, 0.45);
+}
+
+.question-type-bubble-gloss {
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 24%;
+    height: 13%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    transform: rotate(-30deg);
+    pointer-events: none;
+}
+
+.question-type-bubble-plus {
+    font-size: 2.6vh;
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.3));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.question-bubble-menu:hover .question-type-bubble-plus,
+.question-bubble-menu.is-open .question-type-bubble-plus {
+    transform: rotate(45deg);
+}
+
+/* Floating Menu Above the Bubble */
+.question-bubble-popover {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    right: -8px;
+    width: 255px;
+    padding: 10px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 18px 38px rgba(15, 23, 42, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.94);
+    transform-origin: bottom right;
+    transition:
+        opacity 0.22s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.22s;
+    z-index: 30;
+}
+
+/* Invisible hover bridge between bubble and popover so hovering never drops */
+.question-bubble-popover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -18px;
+    height: 18px;
+}
+
+.question-bubble-menu:hover .question-bubble-popover,
+.question-bubble-menu.is-open .question-bubble-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.question-bubble-popover-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    padding: 2px 8px 4px;
+    text-align: left;
+}
+
+/* Individual Question Type Pill Buttons */
+.question-type-option {
+    width: 100%;
+    border: none;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+        background-color 0.16s ease,
+        transform 0.22s ease,
+        opacity 0.2s ease,
+        box-shadow 0.16s ease;
+}
+
+.question-bubble-menu:hover .question-type-option,
+.question-bubble-menu.is-open .question-type-option {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.question-type-option:hover {
+    background-color: #e0f2fe;
+    transform: translateX(-3px);
+    box-shadow: 0 4px 10px rgba(0, 57, 115, 0.12);
+}
+
+.question-type-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+.question-type-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.question-type-text strong {
+    font-size: 13.5px;
+    color: #0f172a;
+}
+
+.question-type-text small {
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    /* --- Mobile Bubble Stage --- */
+    .study-opt {
+        padding-top: 10vh;
+        position: relative;
+        overflow: hidden;
+        background-color: #003973; /* Keep deep winter blue behind the snow */
+    }
+
+    .bubble {
+        width: min(22vh, 42vw);
+        height: min(22vh, 42vw);
+    }
+
+    .bubble h1 {
+        font-size: clamp(0.95rem, 4.3vw, 1.4rem);
+        line-height: 1.2;
+        padding: 0 10%;
+    }
+
+    /* 1. Large Snowball (shifted slightly right to leave room for the snow globe) */
+    .study-opt .bubble:nth-child(1),
+    .bubble.snowball {
+        width: min(34vh, 62vw);
+        height: min(34vh, 62vw);
+        margin-left: min(12vh, 22vw);
+        margin-top: 3vh;
+    }
+
+    .study-opt .bubble:nth-child(1) h1,
+    .bubble.snowball h1 {
+        font-size: clamp(1.15rem, 5.2vw, 1.7rem);
+    }
+
+    /* 2. Snow Globe (scaled & positioned so left edge + wooden stand stay inside screen) */
+    .bubble:nth-child(2),
+    .bubble.snow-globe {
+        width: min(22vh, 42vw);
+        height: min(22vh, 42vw);
+        margin-left: max(-22vh, -42vw);
+        margin-top: min(22vh, 41vw);
+    }
+
+    .bubble:nth-child(2) h1,
+    .bubble.snow-globe h1 {
+        font-size: clamp(0.95rem, 4.2vw, 1.35rem);
+        padding-bottom: 18%;
+    }
+
+    .bubble:nth-child(2) .snow-globe-base,
+    .bubble.snow-globe .snow-globe-base {
+        bottom: -11%;
+        width: 66%;
+        height: 17%;
+    }
+
+    .globe-snowflake {
+        width: 4px;
+        height: 4px;
+        animation-name: globeSnowFallMobile;
+    }
+
+    @keyframes globeSnowFallMobile {
+        0% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        15% {
+            opacity: 0.95;
+        }
+        50% {
+            transform: translateY(min(9vh, 17vw)) translateX(4px);
+        }
+        85% {
+            opacity: 0.9;
+        }
+        100% {
+            transform: translateY(min(18vh, 34vw)) translateX(-3px);
+            opacity: 0;
+        }
+    }
+
+    /* 3. Small Top Bordered Bubble */
+    .bubble:nth-child(3) {
+        width: min(14vh, 27vw);
+        height: min(14vh, 27vw);
+        border-width: 8px;
+        margin-top: max(-7vh, -13vw);
+        margin-left: max(9vh, 10vw);
+    }
+
+    .bubble:nth-child(3) .bubble-snow {
+        top: -10px;
+        width: 92%;
+    }
+
+    .bubble:nth-child(3) h1 {
+        font-size: clamp(0.8rem, 3.5vw, 1.1rem);
+    }
+
+    /* Student End-Screen Avatar Bubble */
+    .student-score .bubble {
+        width: min(22vh, 44vw);
+        height: min(22vh, 44vw);
+    }
+
+    /* --- Quiz Editor Bottom Bar & Bubble Menu on Phone --- */
+    .quiz-buttons {
+        height: 13vh;
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .add-new-question {
+        width: 36%;
+        height: 54%;
+        font-size: 0.85rem;
+        padding: 0 8px;
+        border-radius: 12px;
+    }
+
+    .question-type-bubble {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .question-bubble-popover {
+        width: min(240px, 78vw);
+        right: 0;
+        bottom: calc(100% + 10px);
+    }
+
+    /* --- Existing Mobile Rules --- */
+    .join-code {
+        background-color: transparent;
+        height: 30vh;
+    }
+
+    .join-code h1 {
+        font-size: 4vh;
+        margin-left: 10%;
+    }
+
+    .join-code h2 {
+        font-size: 8vh;
+    }
+
+    .join-code h4 {
+        font-size: 2vh;
+        margin-left: 10%;
+    }
+
+    .quiz-input {
+        font-size: 2vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+/* --- Student Shared Submit / Reset Buttons --- */
+.student-submit-btn {
+    padding: 12px 28px;
+    border-radius: 12px;
+    border: none;
+    background-color: #003973;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 57, 115, 0.25);
+    transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.student-submit-btn:hover:not(:disabled) {
+    background-color: #02529e;
+    transform: translateY(-2px);
+}
+
+.student-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.student-reset-btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- Student True / False --- */
+.student-tf-grid {
+    width: 82%;
+    height: 28vh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.student-tf-btn {
+    border-radius: 18px;
+    border: 3px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-size: 1.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.student-tf-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.student-tf-true:hover:not(:disabled) {
+    border-color: #10b981;
+    background-color: #ecfdf5;
+    transform: translateY(-3px);
+}
+
+.student-tf-false:hover:not(:disabled) {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+    transform: translateY(-3px);
+}
+
+.student-tf-btn.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.student-tf-btn.correct {
+    border-color: #059669;
+    background-color: lightgreen;
+    color: #064e3b;
+}
+
+.student-tf-btn.correct .student-tf-icon {
+    background-color: #059669;
+    color: #ffffff;
+}
+
+.student-tf-btn.incorrect {
+    border-color: #dc2626;
+    background-color: lightcoral;
+    color: #450a0a;
+}
+
+.student-tf-btn.incorrect .student-tf-icon {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+/* --- Student Ordered List --- */
+.student-order-wrapper {
+    width: min(680px, 90%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 7vh;
+}
+
+.student-order-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.student-order-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.student-order-item.is-dragging {
+    opacity: 0.45;
+}
+
+.student-order-item.drag-over {
+    border-color: #003973;
+    box-shadow: 0 0 0 2px rgba(0, 57, 115, 0.22);
+}
+
+.student-order-item.correct {
+    background-color: lightgreen;
+    border-color: #059669;
+}
+
+.student-order-item.incorrect {
+    background-color: lightcoral;
+    border-color: #dc2626;
+}
+
+.student-order-text {
+    flex: 1;
+    text-align: left;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.student-order-feedback {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+}
+
+.student-reveal-note {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: #e0f2fe;
+    color: #003973;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* --- Student Matching / Pairing --- */
+.student-matching-wrapper {
+    width: min(820px, 92%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 7vh;
+}
+
+.student-matching-hint {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.student-matching-columns {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.student-matching-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.student-match-card {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.student-match-card.is-active {
+    border-color: #003973;
+    background-color: #e0f2fe;
+    transform: scale(1.02);
+}
+
+.student-match-card.is-paired {
+    background-color: #f8fafc;
+}
+
+.student-match-card.correct {
+    border-color: #059669;
+    background-color: lightgreen;
+}
+
+.student-match-card.incorrect {
+    border-color: #dc2626;
+    background-color: lightcoral;
+}
+
+.match-badge {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.match-card-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.match-expected {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #450a0a;
+}
+
+.student-matching-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* --- Student Fill in the Blank --- */
+.student-blank-wrapper {
+    width: min(760px, 90%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 7vh;
+}
+
+.student-blank-sentence {
+    width: 100%;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background-color: #f8fafc;
+    border: 2px solid #cbd5e1;
+    font-size: 1.35rem;
+    line-height: 2.1;
+    color: #0f172a;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.student-blank-slot {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 6px;
+}
+
+.student-blank-input {
+    width: 150px;
+    padding: 6px 10px;
+    border: none;
+    border-bottom: 3px solid #003973;
+    border-radius: 6px 6px 0 0;
+    background-color: #e0f2fe;
+    color: #0f172a;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+}
+
+.student-blank-input.correct {
+    border-bottom-color: #059669;
+    background-color: lightgreen;
+}
+
+.student-blank-input.incorrect {
+    border-bottom-color: #dc2626;
+    background-color: lightcoral;
+}
+
+.student-blank-badge {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.student-blank-badge.correct {
+    color: #059669;
+}
+
+.student-blank-badge.incorrect {
+    color: #dc2626;
+}
+
+@media (max-width: 768px) {
+    .student-tf-grid {
+        width: 92%;
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 12px;
+    }
+
+    .student-tf-btn {
+        flex-direction: row;
+        padding: 18px;
+        font-size: 1.35rem;
+    }
+
+    .student-matching-columns {
+        gap: 8px;
+    }
+
+    .student-match-card {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .student-blank-sentence {
+        font-size: 1.1rem;
+        padding: 14px;
+    }
+
+    .student-blank-input {
+        width: 115px;
+        font-size: 0.95rem;
+    }
+}
+
+/* --- Student Open-Ended Question --- */
+.student-guess-wrapper {
+    width: 100%;
+    min-height: 28vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding-bottom: 7vh;
+}
+
+.student-guess.correct {
+    border: 3px solid #059669;
+    background-color: lightgreen;
+    color: #064e3b;
+}
+
+.student-guess.incorrect {
+    border: 3px solid #dc2626;
+    background-color: lightcoral;
+    color: #450a0a;
+}
+
+.student-guess-feedback {
+    width: 65%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.student-guess-feedback.correct {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.student-guess-feedback.incorrect {
+    background-color: #fee2e2;
+    color: #991b1b;
 }

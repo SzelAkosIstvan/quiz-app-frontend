@@ -2,114 +2,300 @@ import React, { useState, useEffect, useRef } from "react";
 import OpenQuestion from "./OpenQuestion";
 import ClosedQuestion from "./ClosedQuestion";
 import QuestionAddButtons from "./QuestionAddButtons";
+import CorrectListQuestion from "./CorrectListQuestion";
+import MatchingQuestion, { MatchPair } from "./MatchingQuestion";
+import FillBlankQuestion from "./FillBlankQuestion";
+import TrueFalseQuestion from "./TrueFalseQuestion";
 
 interface Question {
-    type: 'open' | 'closed';
+    type: "open" | "closed" | "ordered" | "matching" | "filltheblanks" | "truefalse";
     question: string;
     possibleAns: string[];
-    correctAnswer: string;
-    questionImage: string|null;
+    correctAnswer?: string;
+    correctOrder?: string[];
+    pairs?: MatchPair[];
+    questionImage: string | null;
 }
 
 const NewQuizContent: React.FC = () => {
-    // Load questions from local storage on component mount
     const [questions, setQuestions] = useState<Question[]>(() => {
-        const savedQuestions = localStorage.getItem('questions');
+        const savedQuestions = localStorage.getItem("questions");
         return savedQuestions ? JSON.parse(savedQuestions) : [];
     });
 
     const bottomRef = useRef<HTMLDivElement>(null);
-    const [lastAction, setLastAction] = useState<'add' | 'delete' | null>(null);
+    const [lastAction, setLastAction] = useState<"add" | "delete" | null>(null);
 
     useEffect(() => {
-        if (lastAction === 'add' && questions.length > 0) {
+        if (lastAction === "add" && questions.length > 0) {
             bottomRef.current?.scrollIntoView({ behavior: "smooth" });
             setLastAction(null);
         }
     }, [questions.length, lastAction]);
 
-    // Save questions to local storage whenever they change
     useEffect(() => {
-        localStorage.setItem('questions', JSON.stringify(questions));
+        localStorage.setItem("questions", JSON.stringify(questions));
     }, [questions]);
 
     const addOpenQuestion = () => {
-        setQuestions([...questions, { type: 'open', question: '', possibleAns: [], correctAnswer: '', questionImage: null }]);
-        setLastAction('add');
+        setQuestions((prev) => [
+            ...prev,
+            { type: "open", question: "", possibleAns: [], correctAnswer: "", questionImage: null },
+        ]);
+        setLastAction("add");
     };
 
     const addClosedQuestion = () => {
-        setQuestions([...questions, { type: 'closed', question: '', possibleAns: ['', '', '', ''], correctAnswer: '', questionImage: null }]);
-        setLastAction('add');
+        setQuestions((prev) => [
+            ...prev,
+            { type: "closed", question: "", possibleAns: ["", "", "", ""], correctAnswer: "", questionImage: null },
+        ]);
+        setLastAction("add");
+    };
+
+    const addOrderQuestion = () => {
+        const initialOrder = ["", "", "", ""];
+        setQuestions((prev) => [
+            ...prev,
+            {
+                type: "ordered",
+                question: "",
+                possibleAns: initialOrder,
+                correctOrder: initialOrder,
+                correctAnswer: JSON.stringify(initialOrder),
+                questionImage: null,
+            },
+        ]);
+        setLastAction("add");
+    };
+
+    const addMatchingQuestion = () => {
+        const initialPairs: MatchPair[] = [
+            { left: "", right: "" },
+            { left: "", right: "" },
+            { left: "", right: "" },
+        ];
+        setQuestions((prev) => [
+            ...prev,
+            {
+                type: "matching",
+                question: "",
+                possibleAns: initialPairs.map((p) => `${p.left} -> ${p.right}`),
+                pairs: initialPairs,
+                correctAnswer: JSON.stringify(initialPairs),
+                questionImage: null,
+            },
+        ]);
+        setLastAction("add");
+    };
+
+    const addFillBlankQuestion = () => {
+        setQuestions((prev) => [
+            ...prev,
+            {
+                type: "filltheblanks",
+                question: "",
+                possibleAns: [""],
+                correctAnswer: JSON.stringify([""]),
+                questionImage: null,
+            },
+        ]);
+        setLastAction("add");
+    };
+
+    const addTrueFalseQuestion = () => {
+        setQuestions((prev) => [
+            ...prev,
+            {
+                type: "truefalse",
+                question: "",
+                possibleAns: ["True", "False"],
+                correctAnswer: "True",
+                questionImage: null,
+            },
+        ]);
+        setLastAction("add");
     };
 
     const setNewQuestion = (index: number, newQuestion: string) => {
-        const updatedQuestions = [...questions];
-        updatedQuestions[index].question = newQuestion;
-        setQuestions(updatedQuestions);
-    }
+        setQuestions((prev) =>
+            prev.map((q, i) => (i === index ? { ...q, question: newQuestion } : q))
+        );
+    };
 
     const setCorrectAns = (index: number, correctAns: string) => {
-        const updatedQuestions = [...questions];
-        updatedQuestions[index].correctAnswer = correctAns;
-        setQuestions(updatedQuestions);
-    }
+        setQuestions((prev) =>
+            prev.map((q, i) => (i === index ? { ...q, correctAnswer: correctAns } : q))
+        );
+    };
 
-    const setQuestionImage = (index: number, questionImg: string|null) => {
-        const updatedQuestions = [...questions];
-        updatedQuestions[index].questionImage = questionImg;
-        setQuestions(updatedQuestions);
-    }
+    const setCorrectOrdering = (index: number, correctOrder: string[]) => {
+        setQuestions((prev) =>
+            prev.map((q, i) =>
+                i === index
+                    ? {
+                          ...q,
+                          possibleAns: correctOrder,
+                          correctOrder,
+                          correctAnswer: JSON.stringify(correctOrder),
+                      }
+                    : q
+            )
+        );
+    };
 
-    const setPossibleAns = (index: number, ansIndex: number, correctAns: string) => {
-        const updatedQuestions = [...questions];
-        if (!updatedQuestions[index].possibleAns) {
-            updatedQuestions[index].possibleAns = [];
-        }
-        updatedQuestions[index].possibleAns[ansIndex] = correctAns;
-        setQuestions(updatedQuestions);
-    }
+    const setQuestionImage = (index: number, questionImg: string | null) => {
+        setQuestions((prev) =>
+            prev.map((q, i) => (i === index ? { ...q, questionImage: questionImg } : q))
+        );
+    };
+
+    const setPossibleAns = (index: number, ansIndex: number, value: string) => {
+        setQuestions((prev) =>
+            prev.map((q, i) => {
+                if (i !== index) return q;
+                const updatedAns = [...(q.possibleAns || [])];
+                updatedAns[ansIndex] = value;
+
+                if (q.type === "ordered") {
+                    return {
+                        ...q,
+                        possibleAns: updatedAns,
+                        correctOrder: updatedAns,
+                        correctAnswer: JSON.stringify(updatedAns),
+                    };
+                }
+
+                return {
+                    ...q,
+                    possibleAns: updatedAns,
+                };
+            })
+        );
+    };
+
+    const setQuestionPairs = (index: number, pairs: MatchPair[]) => {
+        setQuestions((prev) =>
+            prev.map((q, i) =>
+                i === index
+                    ? {
+                          ...q,
+                          pairs,
+                          possibleAns: pairs.map((p) => `${p.left} -> ${p.right}`),
+                          correctAnswer: JSON.stringify(pairs),
+                      }
+                    : q
+            )
+        );
+    };
+
+    const setFillBlanks = (index: number, blanks: string[]) => {
+        setQuestions((prev) =>
+            prev.map((q, i) =>
+                i === index
+                    ? {
+                          ...q,
+                          possibleAns: blanks,
+                          correctAnswer: JSON.stringify(blanks),
+                      }
+                    : q
+            )
+        );
+    };
 
     const deleteQuestion = (index: number) => {
-        const updatedQuestions = [...questions];
-        updatedQuestions.splice(index, 1);
-        setQuestions(updatedQuestions);
-        setLastAction('delete');
-    }
+        setQuestions((prev) => prev.filter((_, i) => i !== index));
+        setLastAction("delete");
+    };
 
     return (
         <div className="new-quiz-body">
             {questions.map((question, index) => (
                 <div key={index}>
-                    {question.type === 'open' ? (
+                    {question.type === "open" ? (
                         <OpenQuestion
                             question={question.question}
-                            possibleAns={question.correctAnswer}
+                            possibleAns={question.correctAnswer ?? ""}
                             imageURL={question.questionImage}
-                            setQuestion={(newQuestion) => {setNewQuestion(index, newQuestion)}}
-                            setAnswer={(correctAns) => {setPossibleAns(index, 0, correctAns); setCorrectAns(index, correctAns)}}
-                            setImage={(newImage) => {setQuestionImage(index, newImage)}}
+                            setQuestion={(newQuestion) => setNewQuestion(index, newQuestion)}
+                            setAnswer={(correctAns) => {
+                                setPossibleAns(index, 0, correctAns);
+                                setCorrectAns(index, correctAns);
+                            }}
+                            setImage={(newImage) => setQuestionImage(index, newImage)}
                             deleteQuestion={() => deleteQuestion(index)}
                         />
-                    ) : (
+                    ) : question.type === "closed" ? (
                         <ClosedQuestion
                             question={question.question}
                             possibleAns={question.possibleAns}
                             imageURL={question.questionImage}
-                            setQuestion={(newQuestion) => {setNewQuestion(index, newQuestion)}}
-                            setAnswer={(ansIndex, possibleAns) => {setPossibleAns(index, ansIndex, possibleAns)}}
-                            setCorrectAns={(correctAns) => {setCorrectAns(index, correctAns)}}
-                            correctAnsIndex={question.possibleAns.indexOf(question.correctAnswer)}
-                            setImage={(newImage) => {setQuestionImage(index, newImage)}}
+                            setQuestion={(newQuestion) => setNewQuestion(index, newQuestion)}
+                            setAnswer={(ansIndex, possibleAns) =>
+                                setPossibleAns(index, ansIndex, possibleAns)
+                            }
+                            setCorrectAns={(correctAns) => setCorrectAns(index, correctAns)}
+                            correctAnsIndex={question.possibleAns.indexOf(
+                                question.correctAnswer ?? ""
+                            )}
+                            setImage={(newImage) => setQuestionImage(index, newImage)}
                             deleteQuestion={() => deleteQuestion(index)}
                         />
-                    )}
+                    ) : question.type === "ordered" ? (
+                        <CorrectListQuestion
+                            question={question.question}
+                            possibleAns={question.possibleAns}
+                            imageURL={question.questionImage}
+                            setQuestion={(newQuestion) => setNewQuestion(index, newQuestion)}
+                            setAnswer={(ansIndex, possibleAns) =>
+                                setPossibleAns(index, ansIndex, possibleAns)
+                            }
+                            setAnswers={(newOrder) => setCorrectOrdering(index, newOrder)}
+                            setCorrectAns={(correctAns) => setCorrectAns(index, correctAns)}
+                            setImage={(newImage) => setQuestionImage(index, newImage)}
+                            deleteQuestion={() => deleteQuestion(index)}
+                        />
+                    ) : question.type === "matching" ? (
+                        <MatchingQuestion
+                            question={question.question}
+                            pairs={question.pairs}
+                            imageURL={question.questionImage}
+                            setQuestion={(newQuestion) => setNewQuestion(index, newQuestion)}
+                            setPairs={(pairs) => setQuestionPairs(index, pairs)}
+                            setImage={(newImage) => setQuestionImage(index, newImage)}
+                            deleteQuestion={() => deleteQuestion(index)}
+                        />
+                    ) : question.type === "filltheblanks" ? (
+                        <FillBlankQuestion
+                            question={question.question}
+                            blanks={question.possibleAns.length > 0 ? question.possibleAns : [""]}
+                            imageURL={question.questionImage}
+                            setQuestion={(newQuestion) => setNewQuestion(index, newQuestion)}
+                            setBlanks={(blanks) => setFillBlanks(index, blanks)}
+                            setImage={(newImage) => setQuestionImage(index, newImage)}
+                            deleteQuestion={() => deleteQuestion(index)}
+                        />
+                    ) : question.type === "truefalse" ? (
+                        <TrueFalseQuestion
+                            question={question.question}
+                            correctAnswer={question.correctAnswer}
+                            imageURL={question.questionImage}
+                            setQuestion={(newQuestion) => setNewQuestion(index, newQuestion)}
+                            setCorrectAns={(ans) => setCorrectAns(index, ans)}
+                            setImage={(newImage) => setQuestionImage(index, newImage)}
+                            deleteQuestion={() => deleteQuestion(index)}
+                        />
+                    ) : null}
                 </div>
             ))}
             <div ref={bottomRef} />
             <QuestionAddButtons
                 addOpenQuestion={addOpenQuestion}
                 addClosedQuestion={addClosedQuestion}
+                addOrderQuestion={addOrderQuestion}
+                addMatchingQuestion={addMatchingQuestion}
+                addFillBlankQuestion={addFillBlankQuestion}
+                addTrueFalseQuestion={addTrueFalseQuestion}
             />
         </div>
     );

@@ -5,7 +5,7 @@ const TestInfos = () => {
     const [isExpanded, setIsExpanded] = useState(false);
 
     // Görgetésre is kinyílik (felfelé görgetésnél a kis sávon)
-    const handleScroll = (e) => {
+    const handleScroll = (e: { deltaY: number; }) => {
         if (!isExpanded && e.deltaY < 0) {
             setIsExpanded(true);
         }

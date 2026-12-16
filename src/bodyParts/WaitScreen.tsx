@@ -9,7 +9,7 @@ const WaitScreen = ({message}: WaitScreenProps) => {
     return (
         <>
             <HeaderW/>
-            <h1>{message}</h1>
+            <h1 style={{ color: '#003973'}}>{message}</h1>
         </>
     );
 };

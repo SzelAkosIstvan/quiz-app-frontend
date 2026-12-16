@@ -49,7 +49,8 @@ const ClosedQuestion: React.FC<CloedQuestionProps> = ({
                         <div className="asdd" key={index}>
                             <input
                                 key={index}
-                                type="new-question-answer"
+                                type="text"
+                                className="new-question-answer"
                                 onChange={(e) => setAnswer(index, e.target.value)}
                                 value={answer}
                                 placeholder={`Option ${index + 1}`}
