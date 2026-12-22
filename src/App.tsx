@@ -1,17 +1,17 @@
 import React, {useEffect, useState} from 'react';
 import {Route, Routes, Navigate, useNavigate, useLocation} from 'react-router-dom';
-import './App.css';
-import {getCookie ,decodeJwt} from "./styleSheets/userData";
-import StudentQuizComponent from "./learn/StudentQuizComponent";
-import TeacherQuizComponent from "./learn/TeacherQuizComponent";
-import LoginPage from './learn/LoginPage';
-import LearnFromGPT from './learn/LearnFromGPT'
-import AvatarSetup from "./learn/AvatarSetup";
-import CreateNewQuiz from "./learn/CreateNewQuiz";
-import StudentMain from "./learn/StudentMain";
-import ControlQuiz from "./learn/ControlQuiz";
-import PersonalScore from "./learn/PersonalScore";
-import QuizTotal from "./learn/QuizTotal";
+import './styleSheets/App.css';
+import {getCookie ,decodeJwt} from "./hooks/userData";
+import StudentQuizComponent from "./pages/quiz/StudentQuizComponent";
+import TeacherQuizComponent from "./pages/home/TeacherQuizComponent";
+import LoginPage from './pages/login/LoginPage';
+import LearnFromGPT from './pages/learn/LearnFromGPT'
+import AvatarSetup from "./pages/profile/AvatarSetup";
+import CreateNewQuiz from "./pages/workspace/CreateNewQuiz";
+import StudentMain from "./pages/home/StudentMain";
+import ControlQuiz from "./components/quiz/controller/ControlQuiz";
+import PersonalScore from "./components/quiz/statistics/PersonalScore";
+import QuizTotal from "./components/quiz/statistics/QuizTotal";
 
 
 function App() {
